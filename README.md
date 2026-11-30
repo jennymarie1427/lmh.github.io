@@ -6,7 +6,7 @@ Final project for AP 6. Visitors can browse departments and doctors, request an 
 
 - See a greeting based on the time of day, a live clock, and whether the outpatient clinics are open.
 - Click a department to see its doctors. Search doctors by name, filter by department, and sort by name or years of experience.
-- Request an appointment with a form that checks the name, email, PH mobile number, date and time.
+- Request an appointment with a form that checks the name, email, mobile number, date and time.
 - Get a queue ticket for General Consultation, Priority Lane, Laboratory or Pharmacy. Each ticket shows its number, window, people ahead, estimated wait and a reminder.
 - Watch the Now Serving board and use "Call next" to move each line forward.
 - Browse today's queue in a table with 5 rows per page, filtered by Waiting, Being served or Done.
