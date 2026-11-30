@@ -1,0 +1,2459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liloan Medical Hospital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      /* Colors */
+      :root {
+        --mint: #8bc5b6;
+        --teal: #19b7c2;
+        --slate: #536976;
+        --white: #ffffff;
+        --tint: rgba(139, 197, 182, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", "Roboto", system-ui, sans-serif;
+        background: var(--white);
+        color: var(--slate);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 56px 0;
+        scroll-margin-top: 110px;
+      }
+
+      .tint {
+        background: var(--tint);
+      }
+
+      h2 {
+        font-size: 1.75rem;
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
+        margin-bottom: 28px;
+        max-width: 60ch;
+      }
+
+      /* Icon sprite */
+      .sprite {
+        position: absolute;
+        width: 0;
+        height: 0;
+      }
+
+      /* Icons */
+      .ico {
+        width: 1.1em;
+        height: 1.1em;
+        vertical-align: -0.18em;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Hotline bar and header */
+      .hotline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        background: var(--slate);
+        color: var(--white);
+        padding: 8px 20px;
+        font-size: 0.9rem;
+      }
+
+      .hotline a {
+        color: var(--white);
+        font-weight: 600;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--white);
+        border-bottom: 3px solid var(--mint);
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-weight: 700;
+        font-size: 1.15rem;
+        text-decoration: none;
+        color: var(--slate);
+      }
+
+      .logo span {
+        color: var(--teal);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 8px; 
+        list-style: none;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--slate);
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 8px;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      nav a:hover {
+        color: var(--teal);
+        background: var(--tint); 
+      }
+
+      .menu-btn {
+        display: none;
+        margin-left: auto;
+        background: none;
+        border: none; 
+        color: var(--slate);
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+
+      .menu-btn .ico {
+        display: block;
+        width: 1.5em;
+        height: 1.5em;
+      }
+
+      .menu-btn:hover {
+        background: var(--tint);
+        border-radius: 8px;
+      }
+
+      /* Hero */
+      .hero h1 {
+        font-size: clamp(1.9rem, 5vw, 3rem);
+        line-height: 1.2;
+        margin-bottom: 14px;
+      }
+
+      .hero p {
+        max-width: 55ch;
+        margin-bottom: 22px;
+      }
+
+      .hero-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--white);
+        border: 2px solid var(--mint);
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-size: 0.92rem;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--slate);
+        color: var(--white);
+        border: none;
+        border-radius: 8px;
+        padding: 12px 22px;
+        font: inherit;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .btn:hover {
+        background: var(--teal);
+      }
+
+      .btn.small {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+        margin-top: 12px;
+      }
+
+      .filter-btn {
+        background: var(--white);
+        color: var(--slate);
+        border: 2px solid var(--mint);
+        padding: 8px 16px;
+      }
+
+      .filter-btn:hover {
+        background: var(--tint);
+      }
+
+      .filter-btn.active {
+        background: var(--slate);
+        color: var(--white);
+        border-color: var(--slate);
+      }
+
+      .link-btn {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0; 
+        white-space: nowrap;
+        background: var(--white);
+        color: #b3261e;
+        border: 2px solid #b3261e;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      .link-btn:hover {
+        background: #b3261e;
+        color: var(--white);
+      }
+
+      /* Cards */
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 18px;
+      }
+
+      .grid > p {
+        grid-column: 1 / -1;
+      }
+
+      .card {
+        border: 2px solid var(--mint);
+        border-radius: 12px;
+        padding: 20px;
+        background: var(--white);
+      }
+
+      .card .icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: rgba(139, 197, 182, 0.3);
+        display: grid;
+        place-items: center;
+        margin-bottom: 10px;
+      }
+
+      .card .icon .ico {
+        width: 24px;
+        height: 24px;
+      }
+
+      .card h3 {
+        margin-bottom: 4px;
+        font-size: 1.05rem;
+      }
+
+      .card .tag {
+        color: var(--slate);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      /* Forms */
+      .book-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        gap: 24px;
+        align-items: start;
+      }
+
+      form {
+        background: var(--white);
+        border: 2px solid var(--mint);
+        border-radius: 12px;
+        padding: 24px;
+      }
+
+      label,
+      .lbl {
+        display: block;
+        font-weight: 600;
+        margin: 14px 0 6px;
+      }
+
+      form > label:first-child {
+        margin-top: 0;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 11px;
+        font: inherit;
+        color: var(--slate);
+        border: 2px solid var(--mint);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      input[type="radio"] {
+        width: auto;
+      }
+
+      select:disabled {
+        opacity: 0.6;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 0 14px;
+      }
+
+      .radio {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+        margin: 0 18px 0 0;
+      }
+
+      small {
+        display: block;
+        text-align: right;
+        opacity: 0.8;
+      }
+
+      form .btn {
+        margin-top: 20px;
+        width: 100%;
+      }
+
+      .msg {
+        margin-top: 16px;
+        font-weight: 600;
+      }
+
+      .msg:empty {
+        margin-top: 0;
+      }
+
+      .msg.error {
+        color: #b3261e;
+      }
+
+      .appt {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        border-bottom: 1px solid var(--mint);
+        padding: 12px 0;
+        list-style: none;
+      }
+
+      .appt:last-child {
+        border-bottom: none;
+      }
+
+      /* No bullets in the requests list */
+      ul.plain {
+        margin-top: 8px;
+        list-style: none;
+      }
+
+      .search {
+        max-width: 360px;
+        margin-bottom: 16px;
+      }
+
+      /* FAQ */
+      .faq-q {
+        width: 100%;
+        text-align: left;
+        background: var(--white);
+        border: 2px solid var(--mint);
+        border-radius: 8px;
+        padding: 14px 16px;
+        font: inherit;
+        font-weight: 600;
+        color: var(--slate);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .faq-q[aria-expanded="true"] .ico {
+        transform: rotate(180deg);
+      }
+
+      .faq-a {
+        padding: 12px 16px;
+        border-left: 4px solid var(--teal);
+        margin-top: 4px;
+      }
+
+      .faq-list {
+        max-width: 760px;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--slate);
+        color: var(--white);
+        padding: 32px 0;
+        text-align: center;
+      }
+
+      footer p {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      footer p + p {
+        margin-top: 6px;
+        opacity: 0.9;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 2px;
+      }
+
+      /* Mobile */
+      @media (max-width: 800px) {
+        .hotline {
+          justify-content: center;
+          text-align: center;
+        }
+
+        .menu-btn {
+          display: block;
+        }
+
+        /* Dropdown menu: hidden until the burger button adds the "open" class */
+        nav ul {
+          display: none;
+          flex-direction: column;
+          gap: 0;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: var(--white);
+          border-bottom: 3px solid var(--mint);
+        }
+
+        nav ul.open {
+          display: flex;
+        }
+
+        /* Full-width rows with square corners, so the highlight goes edge to edge */
+        nav li a {
+          display: block;
+          padding: 14px 20px;
+          border-radius: 0;
+        }
+
+        section {
+          padding: 40px 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* ===== Added for the final project ===== */
+
+      /* Department cards are buttons (click to filter doctors) */
+      .dept-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+
+      .dept-card:hover {
+        border-color: var(--teal);
+        transform: translateY(-3px);
+      }
+
+      .dept-card .tag {
+        margin-top: 8px;
+        color: var(--teal);
+      }
+
+      /* Navbar badge (people waiting) */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        margin-left: 4px;
+        border-radius: 999px;
+        background: var(--teal);
+        color: var(--white);
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1;
+        vertical-align: middle;
+      }
+
+      /* Keeps the badge centered next to the "Queue" text */
+      nav a {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      /* Hide the clock on small phones so the sticky header stays short */
+      @media (max-width: 600px) {
+        .clock-wrap {
+          display: none;
+        }
+      }
+
+      .badge[hidden] {
+        display: none;
+      }
+
+      /* Doctor search + sort */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .toolbar .search {
+        margin-bottom: 0;
+      }
+
+      .sort {
+        width: auto;
+      }
+
+      /* Queue section */
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .queue-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .hint {
+        margin-top: 6px;
+        font-size: 0.88rem;
+        opacity: 0.85;
+      }
+
+      /* The visitor's ticket looks like a printed queue slip */
+      .my-ticket {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+        background: var(--white);
+        border: 2px dashed var(--slate);
+        border-radius: 12px;
+        padding: 24px;
+      }
+
+      .my-ticket.empty {
+        color: var(--slate);
+        opacity: 0.7;
+      }
+
+      .my-ticket.empty .ico {
+        width: 40px;
+        height: 40px;
+      }
+
+      .ticket-label {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+      }
+
+      .ticket-code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(3rem, 9vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1;
+        color: var(--teal);
+      }
+
+      .my-ticket.priority .ticket-code {
+        color: #b85c00;
+      }
+
+      .my-ticket.serving {
+        border-style: solid;
+        border-color: var(--teal);
+        background: var(--tint);
+      }
+
+      .my-ticket.done {
+        opacity: 0.6;
+      }
+
+      .ticket-status {
+        font-size: 1.05rem;
+      }
+
+      .ticket-reminder {
+        margin-top: 6px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: var(--tint);
+        font-size: 0.88rem;
+      }
+
+      /* Now serving board: dark like a hospital display screen */
+      .board-title {
+        margin: 32px 0 12px;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+
+      .board-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        background: var(--white);
+        color: var(--slate);
+        border-radius: 12px;
+        padding: 18px 14px;
+        text-align: center;
+        border: 2px solid var(--teal);
+      }
+
+      .board-tile.priority {
+        border-color: #f0a030;
+      }
+
+      .board-tile.laboratory {
+        border-color: var(--mint);
+      }
+
+      .board-tile.pharmacy {
+        border-color: #8f97f0;
+      }
+
+      .board-label {
+        font-size: 0.85rem;
+        opacity: 0.85;
+      }
+
+      .board-code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: var(--teal);
+      }
+
+      /* Queue count cards (also the filters) */
+      .queue-filters {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .filter-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 14px 16px;
+        background: var(--white);
+        border: 2px solid var(--mint);
+        border-radius: 12px;
+        font: inherit;
+        color: var(--slate);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+      }
+
+      .filter-card strong {
+        font-size: 1.7rem;
+        line-height: 1.1;
+      }
+
+      .filter-card span {
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .filter-card:hover {
+        border-color: var(--teal);
+      }
+
+      .filter-card.waiting strong {
+        color: #b85c00;
+      }
+
+      .filter-card.serving strong {
+        color: var(--teal);
+      }
+
+      .filter-card.active {
+        background: var(--slate);
+        border-color: var(--slate);
+        color: var(--white);
+      }
+
+      .filter-card.active strong {
+        color: var(--white);
+      }
+
+      /* Queue table */
+      .table-wrap {
+        position: relative;
+        overflow-x: auto;
+        background: var(--white);
+        border: 2px solid var(--mint);
+        border-radius: 12px;
+      }
+
+      .queue-table {
+        width: 100%;
+        min-width: 640px;
+        border-collapse: collapse;
+        font-size: 0.93rem;
+      }
+
+      .queue-table th,
+      .queue-table td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--mint);
+      }
+
+      .queue-table th {
+        background: var(--tint);
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .queue-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Alternating row colors */
+      .queue-table tbody tr:nth-child(even) {
+        background: #f3f9f7;
+      }
+
+      .queue-table tbody tr:hover {
+        background: rgba(139, 197, 182, 0.22);
+      }
+
+      .queue-table tr.done td {
+        opacity: 0.65;
+      }
+
+      .queue-table .empty {
+        text-align: center;
+        padding: 24px;
+      }
+
+      .row-code {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+      }
+
+      .row-action {
+        text-align: right;
+        width: 1%;
+      }
+
+      .row-action .link-btn {
+        padding: 5px 10px;
+        font-size: 0.82rem;
+      }
+
+      .you {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 0 8px;
+        border-radius: 999px;
+        background: var(--teal);
+        color: var(--white);
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+
+      .status-pill {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border: 1.5px solid currentColor;
+      }
+
+      .status-pill.waiting {
+        color: #b85c00;
+      }
+
+      .status-pill.serving {
+        color: var(--teal);
+      }
+
+      .status-pill.done {
+        color: var(--slate);
+      }
+
+      /* Pagination */
+      .pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .page-info {
+        font-size: 0.9rem;
+      }
+
+      .page-buttons {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .page-btn {
+        min-width: 36px;
+        padding: 6px 10px;
+        background: var(--white);
+        color: var(--slate);
+        border: 2px solid var(--mint);
+        border-radius: 8px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .page-btn:hover:not(:disabled) {
+        border-color: var(--teal);
+      }
+
+      .page-btn.active {
+        background: var(--slate);
+        border-color: var(--slate);
+        color: var(--white);
+      }
+
+      .page-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      /* Hidden text for screen readers */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Icons -->
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </symbol>
+
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+        />
+      </symbol>
+
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </symbol>
+
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <path
+          d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
+        />
+        <polyline points="22,6 12,13 2,6" />
+      </symbol>
+
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </symbol>
+
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </symbol>
+
+      <symbol id="icon-users" viewBox="0 0 24 24">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+
+      <symbol id="icon-activity" viewBox="0 0 24 24">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+      </symbol>
+
+      <symbol id="icon-smile" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+        <line x1="9" y1="9" x2="9.01" y2="9" />
+        <line x1="15" y1="9" x2="15.01" y2="9" />
+      </symbol>
+
+      <symbol id="icon-heart" viewBox="0 0 24 24">
+        <path
+          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"
+        />
+      </symbol>
+
+      <symbol id="icon-flask" viewBox="0 0 24 24">
+        <path
+          d="M10 2v7.5L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5L14 9.5V2"
+        />
+        <line x1="8.5" y1="2" x2="15.5" y2="2" />
+        <line x1="7" y1="16" x2="17" y2="16" />
+      </symbol>
+
+      <symbol id="icon-scan" viewBox="0 0 24 24">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+        <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+        <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+        <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+        <line x1="7" y1="12" x2="17" y2="12" />
+      </symbol>
+
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <polyline points="6 9 12 15 18 9" />
+      </symbol>
+
+      <symbol id="icon-pill" viewBox="0 0 24 24">
+        <path d="M10.5 20.5l-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z" />
+        <line x1="8.5" y1="8.5" x2="15.5" y2="15.5" />
+      </symbol>
+
+      <symbol id="icon-ticket" viewBox="0 0 24 24">
+        <path
+          d="M2 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"
+        />
+        <line x1="13" y1="5" x2="13" y2="19" />
+      </symbol>
+
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </symbol>
+    </svg>
+
+    <!-- Header (hotline bar + navbar, both stay at the top) -->
+    <header>
+      <div class="hotline">
+        <span>
+          <svg class="ico" aria-hidden="true"><use href="#icon-phone"></use></svg>
+          Emergency hotline: <a id="hotlineLink" href="#"></a>
+        </span>
+        <span class="clock-wrap">
+          <svg class="ico" aria-hidden="true"><use href="#icon-clock"></use></svg>
+          <span id="clock"></span>
+        </span>
+      </div>
+
+      <div class="nav">
+        <a href="#home" class="logo">Liloan <span>Medical</span> Hospital</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+          <svg class="ico" aria-hidden="true">
+            <use href="#icon-menu"></use>
+          </svg>
+        </button>
+        <nav>
+          <ul id="menuList">
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#doctors">Doctors</a></li>
+            <li><a href="#appointment">Book</a></li>
+            <li>
+              <a href="#queue"
+                >Queue <span class="badge" id="navBadge" hidden>0</span></a
+              >
+            </li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero tint" id="home">
+        <div class="container">
+          <h1 id="greeting">Welcome</h1>
+          <!-- Filled by JS -->
+          <p id="heroText"></p>
+          <!-- Filled by JS -->
+          <a href="#appointment" class="btn"
+            ><svg class="ico" aria-hidden="true">
+              <use href="#icon-calendar"></use>
+            </svg>
+            Book an appointment</a
+          >
+          <div class="hero-info" id="heroInfo"></div>
+        </div>
+      </section>
+
+      <!-- Departments -->
+      <section id="departments">
+        <div class="container">
+          <h2>Our departments</h2>
+          <p class="subtitle">Find the care you need under one roof.</p>
+          <div class="grid" id="departmentGrid"></div>
+        </div>
+      </section>
+
+      <!-- Doctors -->
+      <section class="tint" id="doctors">
+        <div class="container">
+          <h2>Our doctors</h2>
+          <p class="subtitle">
+            Search by name or pick a department. Tap "Book" to start an
+            appointment.
+          </p>
+          <div class="toolbar">
+            <input
+              type="search"
+              id="doctorSearch"
+              class="search"
+              placeholder="Search doctor name"
+              aria-label="Search doctor name"
+            />
+            <select id="doctorSort" class="sort" aria-label="Sort doctors">
+              <option value="name">Sort: Name (A to Z)</option>
+              <option value="experience">Sort: Most experienced</option>
+            </select>
+          </div>
+          <div class="filters" id="filterButtons"></div>
+          <div class="grid" id="doctorGrid"></div>
+        </div>
+      </section>
+
+      <!-- Appointment -->
+      <section id="appointment">
+        <div class="container">
+          <h2>Book an appointment</h2>
+          <p class="subtitle">
+            Fill in the form and we will contact you to confirm.
+          </p>
+          <div class="book-grid">
+            <form id="bookingForm" novalidate>
+              <label for="patientName">Full name</label>
+              <input
+                type="text"
+                id="patientName"
+                placeholder="Juan Dela Cruz"
+                autocomplete="name"
+              />
+
+              <div class="row">
+                <div>
+                  <label for="patientEmail">Email</label>
+                  <input
+                    type="email"
+                    id="patientEmail"
+                    placeholder="juan@email.com"
+                    autocomplete="email"
+                  />
+                </div>
+                <div>
+                  <label for="patientPhone">Mobile number</label>
+                  <input
+                    type="tel"
+                    id="patientPhone"
+                    placeholder="0912 345 6789"
+                    autocomplete="tel"
+                  />
+                </div>
+              </div>
+
+              <span class="lbl">Patient type</span>
+              <div>
+                <label class="radio"
+                  ><input
+                    type="radio"
+                    name="patientType"
+                    value="New patient"
+                    checked
+                  />
+                  New patient</label
+                >
+                <label class="radio"
+                  ><input
+                    type="radio"
+                    name="patientType"
+                    value="Returning patient"
+                  />
+                  Returning patient</label
+                >
+              </div>
+
+              <div class="row">
+                <div>
+                  <label for="deptSelect">Department</label>
+                  <select id="deptSelect"></select>
+                </div>
+                <div>
+                  <label for="doctorSelect">Doctor</label>
+                  <select id="doctorSelect"></select>
+                </div>
+              </div>
+
+              <div class="row">
+                <div>
+                  <label for="visitDate">Preferred date</label>
+                  <input type="date" id="visitDate" />
+                </div>
+                <div>
+                  <label for="visitTime">Preferred time</label>
+                  <select id="visitTime"></select>
+                </div>
+              </div>
+
+              <label for="reason">Reason for visit (optional)</label>
+              <textarea
+                id="reason"
+                rows="3"
+                maxlength="200"
+                placeholder="Briefly describe your concern"
+              ></textarea>
+              <small id="reasonCount">0 / 200</small>
+
+              <button type="submit" class="btn">
+                <svg class="ico" aria-hidden="true">
+                  <use href="#icon-calendar"></use>
+                </svg>
+                Request appointment
+              </button>
+              <p class="msg" id="message" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="card">
+              <h3>Your requests</h3>
+              <ul class="plain" id="appointmentList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Online queue (TicketFactory + QueueManager singleton) -->
+      <section class="tint" id="queue">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Online queue</h2>
+              <p class="subtitle">
+                Get your number before you arrive and watch the board for your
+                turn. The queue starts over every day.
+              </p>
+            </div>
+            <button class="link-btn" id="resetQueueBtn">Reset queue</button>
+          </div>
+
+          <div class="queue-grid">
+            <form id="queueForm" novalidate>
+              <label for="queueName">Full name</label>
+              <input
+                type="text"
+                id="queueName"
+                placeholder="Juan Dela Cruz"
+                autocomplete="name"
+              />
+
+              <label for="ticketType">Where are you going?</label>
+              <select id="ticketType"></select>
+              <p class="hint" id="ticketHint"></p>
+
+              <label for="queueConcern">Concern (optional)</label>
+              <input
+                type="text"
+                id="queueConcern"
+                maxlength="60"
+                placeholder="e.g. fever, refill, blood test"
+              />
+
+              <button type="submit" class="btn">
+                <svg class="ico" aria-hidden="true">
+                  <use href="#icon-ticket"></use>
+                </svg>
+                Get queue number
+              </button>
+              <p class="msg error" id="queueError" role="alert"></p>
+            </form>
+
+            <div class="my-ticket" id="myTicket" aria-live="polite"></div>
+          </div>
+
+          <h3 class="board-title">Now serving</h3>
+          <div class="board" id="queueBoard"></div>
+
+          <h3 class="board-title">Today's queue</h3>
+          <!-- Count cards that also work as filters -->
+          <div class="queue-filters" id="queueFilters"></div>
+          <div class="table-wrap">
+            <table class="queue-table">
+              <thead>
+                <tr>
+                  <th>Ticket</th>
+                  <th>Patient</th>
+                  <th>Line</th>
+                  <th>Concern</th>
+                  <th>Issued</th>
+                  <th>Status</th>
+                  <th><span class="sr-only">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="queueTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="queuePagination"></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="container">
+          <h2>Frequently asked questions</h2>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <p id="footerName"></p>
+        <p id="footerAddress"></p>
+        <p id="footerContact"></p>
+      </div>
+    </footer>
+
+    <script>
+      // ==========================================================================
+      // PART 1: DATA
+      // Topics: JavaScript Basics (Variables), Objects, Arrays
+      // All hospital content lives here. Part 4 builds the page from this data.
+      // ==========================================================================
+
+      // 1. VARIABLES
+
+      const hospitalName = "Liloan Medical Hospital"; // Hospital name (never changes)
+      let selectedDepartment = "All"; // Currently selected doctor filter button
+      let selectedSort = "name"; // How the doctor cards are sorted
+      let myTicketId = localStorage.getItem("lmh_my_ticket") || ""; // The visitor's own queue ticket
+      let queueFilter = "all"; // Queue table filter: "all", "Waiting", "Serving" or "Done"
+      let queuePage = 1; // Current page of the queue table
+      const rowsPerPage = 5; // Queue table rows per page
+
+      // 2. OBJECTS
+
+      // Hospital details used in the hotline, hero, and footer.
+      const hospitalInfo = {
+        name: hospitalName,
+        address: "Poblacion, Liloan, Cebu",
+        phone: "0912 345 6789",
+        email: "hello@liloanmedical.example",
+        hours: "Open 24 hours, every day",
+        tagline: "Caring for families in Liloan and nearby towns.",
+        clinicOpens: 8, // Outpatient clinics open at 8:00 AM
+        clinicCloses: 17, // and close at 5:00 PM
+
+        // Phone number without spaces, so it can be dialed
+        getDialNumber: function () {
+          return this.phone.replace(/\s/g, "");
+        },
+
+        // true if the outpatient clinics are open right now
+        isClinicOpen: function () {
+          const hour = new Date().getHours();
+          return hour >= this.clinicOpens && hour < this.clinicCloses;
+        },
+      };
+
+      // Queue ticket types. TicketFactory (Part 2) reads this object.
+      const ticketTypes = {
+        general: {
+          label: "General Consultation",
+          prefix: "G",
+          counter: "Windows 1 & 2",
+          minutesEach: 12, // Average minutes per patient
+          isPriority: false,
+          icon: "user",
+          forWho: "Patients with non-urgent concerns",
+        },
+        priority: {
+          label: "Priority Lane",
+          prefix: "P",
+          counter: "Window 3",
+          minutesEach: 10,
+          isPriority: true,
+          icon: "heart",
+          forWho: "Senior citizens, PWDs and pregnant women",
+        },
+        laboratory: {
+          label: "Laboratory",
+          prefix: "L",
+          counter: "Lab Counter",
+          minutesEach: 7,
+          isPriority: false,
+          icon: "flask",
+          forWho: "Blood tests, urinalysis and X-ray",
+        },
+        pharmacy: {
+          label: "Pharmacy",
+          prefix: "M",
+          counter: "Pharmacy Window",
+          minutesEach: 5,
+          isPriority: false,
+          icon: "pill",
+          forWho: "Buying medicines with a prescription",
+        },
+      };
+
+      // 3. ARRAYS
+
+      // List of departments
+      const departments = [
+        { name: "Emergency", icon: "activity", description: "Fast care for urgent cases, open day and night." },
+        { name: "Pediatrics", icon: "smile", description: "Check-ups and treatment for babies and children." },
+        { name: "Cardiology", icon: "heart", description: "Heart and blood pressure care." },
+        { name: "Laboratory", icon: "flask", description: "Blood tests, urinalysis, and other lab services." },
+        { name: "Radiology", icon: "scan", description: "X-ray and ultrasound services." },
+        { name: "Maternity", icon: "users", description: "Prenatal check-ups and safe delivery care." },
+      ];
+
+      // List of doctors (department must match a name in the list above)
+      const doctors = [
+        { name: "Dr. Paolo Cruz", department: "Emergency", schedule: "Daily, night shift", experience: 9 },
+        { name: "Dr. Kristine Lao", department: "Emergency", schedule: "Daily, day shift", experience: 5 },
+        { name: "Dr. Maria Santos", department: "Pediatrics", schedule: "Mon, Wed, Fri", experience: 12 },
+        { name: "Dr. Carlo Mendoza", department: "Pediatrics", schedule: "Tue, Thu, Sat", experience: 6 },
+        { name: "Dr. Jose Reyes", department: "Cardiology", schedule: "Tue, Thu", experience: 18 },
+        { name: "Dr. Victor Salazar", department: "Cardiology", schedule: "Mon, Wed, Fri", experience: 10 },
+        { name: "Dr. Ben Aquino", department: "Laboratory", schedule: "Mon to Sat", experience: 7 },
+        { name: "Dr. Patricia Go", department: "Laboratory", schedule: "Mon to Fri", experience: 4 },
+        { name: "Dr. Liza Ramos", department: "Radiology", schedule: "Mon to Fri", experience: 11 },
+        { name: "Dr. Noel Fernandez", department: "Radiology", schedule: "Tue, Thu, Sat", experience: 14 },
+        { name: "Dr. Ana Villanueva", department: "Maternity", schedule: "Mon to Sat", experience: 15 },
+        { name: "Dr. Joanna Belmonte", department: "Maternity", schedule: "Mon, Wed, Fri", experience: 8 },
+      ];
+
+      // Time choices for the booking form
+      const timeSlots = ["8:00 AM", "9:00 AM", "10:00 AM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM"];
+
+      // Questions and answers for the FAQ section
+      const faqs = [
+        {
+          question: "What are the visiting hours?",
+          answer: "Visitors are welcome from 10:00 AM to 8:00 PM. The emergency room allows one companion at any time.",
+        },
+        {
+          question: "Do I need an appointment?",
+          answer: "Walk-ins are welcome, but booking ahead shortens your wait. Emergency cases are always accepted.",
+        },
+        {
+          question: "How does the online queue work?",
+          answer:
+            "Get a ticket from the Queue section before you arrive. Watch the Now Serving board and go to your window when your number is called.",
+        },
+        {
+          question: "What should I bring to my visit?",
+          answer: "A valid ID, your past test results, and a list of the medicines you take.",
+        },
+        {
+          question: "Do you accept PhilHealth?",
+          answer: "Yes. Please bring your member ID and ask our billing desk about your coverage.",
+        },
+      ];
+
+      // Demo patients already in today's queue (added once per day by QueueManager).
+      // Per line, order matters: Done first, then Serving, then Waiting.
+      // minutesAgo = how long ago the ticket was issued, so the times differ.
+      const demoPatients = [
+        { name: "Pedro Santos", type: "general", concern: "Headache", status: "Done", minutesAgo: 150 },
+        { name: "Carmen Lim", type: "general", concern: "Medical certificate", status: "Done", minutesAgo: 128 },
+        { name: "Ramon Villareal", type: "general", concern: "Cough", status: "Serving", minutesAgo: 95 },
+        { name: "Grace Tan", type: "general", concern: "Fever", status: "Waiting", minutesAgo: 61 },
+        { name: "Jerome Abad", type: "general", concern: "Sprained ankle", status: "Waiting", minutesAgo: 38 },
+        { name: "Liza Uy", type: "general", concern: "Follow-up check-up", status: "Waiting", minutesAgo: 14 },
+        { name: "Remedios Cruz", type: "priority", concern: "Blood pressure check", status: "Done", minutesAgo: 142 },
+        { name: "Ernesto Bautista", type: "priority", concern: "Diabetes follow-up", status: "Serving", minutesAgo: 84 },
+        { name: "Maricel Gomez", type: "priority", concern: "Prenatal check-up", status: "Waiting", minutesAgo: 29 },
+        { name: "Kevin Ong", type: "laboratory", concern: "CBC", status: "Serving", minutesAgo: 109 },
+        { name: "Joy Navarro", type: "laboratory", concern: "Urinalysis", status: "Waiting", minutesAgo: 52 },
+        { name: "Mark Dizon", type: "laboratory", concern: "Chest X-ray", status: "Waiting", minutesAgo: 21 },
+        { name: "Elena Ramos", type: "pharmacy", concern: "Maintenance medicine", status: "Done", minutesAgo: 121 },
+        { name: "Tony Lopez", type: "pharmacy", concern: "Antibiotics", status: "Serving", minutesAgo: 73 },
+        { name: "Rina Castillo", type: "pharmacy", concern: "Vitamins", status: "Waiting", minutesAgo: 9 },
+      ];
+
+      // Demo booking requests shown in "Your requests" (dayOffset = days from today)
+      const demoRequests = [
+        {
+          name: "Rosa Dela Cruz",
+          email: "rosa@email.com",
+          phone: "09171234567",
+          type: "Returning patient",
+          dept: "Cardiology",
+          doctor: "Dr. Jose Reyes",
+          dayOffset: 2,
+          time: "9:00 AM",
+          reason: "Blood pressure follow-up",
+        },
+        {
+          name: "Miguel Torres",
+          email: "miguel@email.com",
+          phone: "09181234567",
+          type: "New patient",
+          dept: "Pediatrics",
+          doctor: "Dr. Maria Santos",
+          dayOffset: 4,
+          time: "2:00 PM",
+          reason: "Child's cough and colds",
+        },
+      ];
+
+      // List of submitted booking requests (filled with the demo requests on start)
+      let appointments = [];
+
+      // ==========================================================================
+      // PART 2: FACTORY
+      // Topic: FACTORY PATTERN
+      // TicketFactory makes every queue ticket. 
+      // ==========================================================================
+
+      const TicketFactory = (function () {
+        // Adds zeros in front: padNumber(4) -> "004" (default parameter)
+        function padNumber(number, size = 3) {
+          return String(number).padStart(size, "0");
+        }
+
+        // A different reminder for each ticket type
+        function getReminder(type) {
+          switch (type) {
+            case "general":
+              return "Have your blood pressure and temperature taken at the triage desk while you wait.";
+            case "priority":
+              return "Show your Senior Citizen ID, PWD ID, or prenatal record at Window 3.";
+            case "laboratory":
+              return "Bring your doctor's request form. Fasting tests: no food for 8 to 10 hours.";
+            case "pharmacy":
+              return "Prepare your prescription. Senior and PWD discounts apply.";
+            default:
+              return "";
+          }
+        }
+
+        // Methods shared by every ticket 
+        const ticketMethods = {
+          getShortName: function () {
+            const parts = this.patientName.split(" ");
+            return parts.length > 1 ? parts[0] + " " + parts[parts.length - 1][0] + "." : parts[0];
+          },
+          isWaiting: function () {
+            return this.status === "Waiting";
+          },
+          // Estimated minutes, based on how many people are ahead
+          estimateWait: function (peopleAhead) {
+            return peopleAhead * this.minutesEach;
+          },
+          getIssuedTime: function () {
+            return new Date(this.issuedAt).toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit" });
+          },
+        };
+
+        // MAIN FACTORY METHOD
+        // type: "general" | "priority" | "laboratory" | "pharmacy"
+        // number: the ticket number for that line (1, 2, 3, ...)
+        // patient: { name, concern }
+        function createTicket(type, number, patient) {
+          const config = ticketTypes[type];
+          if (!config) {
+            throw new Error("Unknown ticket type: " + type);
+          }
+
+          // Object.assign copies the shared methods into the new ticket
+          return Object.assign(
+            {
+              id: patient.id || "t_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+              code: config.prefix + "-" + padNumber(number), // e.g. "P-004"
+              number: number,
+              type: type,
+              label: config.label,
+              counter: config.counter,
+              icon: config.icon,
+              isPriority: config.isPriority,
+              minutesEach: config.minutesEach,
+              reminder: getReminder(type),
+              patientName: patient.name,
+              concern: patient.concern || "",
+              status: patient.status || "Waiting", // Waiting -> Serving -> Done
+              issuedAt: patient.issuedAt || new Date().toISOString(),
+            },
+            ticketMethods,
+          );
+        }
+
+        // Rebuilds a saved ticket (JSON from localStorage has no methods)
+        function restore(saved) {
+          return createTicket(saved.type, saved.number, {
+            id: saved.id,
+            name: saved.patientName,
+            concern: saved.concern,
+            status: saved.status,
+            issuedAt: saved.issuedAt,
+          });
+        }
+
+        // All ticket type keys: ["general", "priority", "laboratory", "pharmacy"]
+        function getTypes() {
+          return Object.keys(ticketTypes);
+        }
+
+        // Only these are public
+        return { createTicket: createTicket, restore: restore, getTypes: getTypes };
+      })();
+
+      // ==========================================================================
+      // PART 3: SINGLETON
+      // Topic: SINGLETON PATTERN
+      // QueueManager runs the hospital's ONE shared queue.
+      // A hospital cannot have two different queues giving out the same number, so getInstance() always returns the same object. The queue starts fresh every new day.
+      // ==========================================================================
+
+      const QueueManager = (function () {
+        let instance = null; // The single instance (made on first use)
+        const STORAGE_KEY = "lmh_queue_v1";
+
+        // Today's date as YYYY-MM-DD (used to reset the queue daily)
+        function todayKey() {
+          const now = new Date();
+          return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+        }
+
+        function createInstance() {
+          let tickets = []; // Private list of tickets
+          let lastNumbers = {}; // Last number given per type, e.g. { general: 5 }
+          const queueDate = todayKey();
+          const listeners = []; // Functions to run when the queue changes
+
+          // Save to localStorage
+          function save() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: queueDate, lastNumbers: lastNumbers, tickets: tickets }));
+          }
+
+          // Load from localStorage, but only if it is still the same day.
+          // Returns true if today's queue was found.
+          function load() {
+            try {
+              const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+              if (saved && saved.date === queueDate) {
+                tickets = saved.tickets.map(TicketFactory.restore);
+                lastNumbers = saved.lastNumbers;
+                return true;
+              }
+            } catch (err) {
+              tickets = [];
+            }
+            return false;
+          }
+
+          // Fill a new day's queue with the demo patients in Part 1
+          function seedDemoPatients() {
+            const midnight = new Date().setHours(0, 0, 0, 0); // Never go back to yesterday
+            demoPatients.forEach(function (patient, i) {
+              lastNumbers[patient.type] = (lastNumbers[patient.type] || 0) + 1;
+              const issued = Math.max(midnight, Date.now() - patient.minutesAgo * 60000);
+              tickets.push(
+                TicketFactory.createTicket(patient.type, lastNumbers[patient.type], {
+                  id: "demo_" + i,
+                  name: patient.name,
+                  concern: patient.concern,
+                  status: patient.status,
+                  issuedAt: new Date(issued).toISOString(),
+                }),
+              );
+            });
+            save();
+          }
+
+          // Run every subscribed function
+          function notify() {
+            listeners.forEach(function (listener) {
+              listener();
+            });
+          }
+
+          // Waiting tickets of one type, in the order they were issued
+          function waitingOf(type) {
+            return tickets.filter(function (t) {
+              return t.type === type && t.status === "Waiting";
+            });
+          }
+
+          function findTicket(id) {
+            return tickets.find(function (t) {
+              return t.id === id;
+            });
+          }
+
+          // First visit today, or an empty saved queue: start with the demo patients
+          if (!load() || tickets.length === 0) {
+            seedDemoPatients();
+          }
+
+          // PUBLIC METHODS
+          return {
+            startedAt: new Date(), // Same time on every getInstance() call = same object
+
+            // Give the next number for a type, made by the Factory
+            issueTicket: function (type, patient) {
+              lastNumbers[type] = (lastNumbers[type] || 0) + 1;
+              const ticket = TicketFactory.createTicket(type, lastNumbers[type], patient);
+              tickets.push(ticket);
+              save();
+              notify();
+              return ticket;
+            },
+
+            // Finish the current patient and call the next one in that line
+            callNext: function (type) {
+              tickets.forEach(function (t) {
+                if (t.type === type && t.status === "Serving") t.status = "Done";
+              });
+              const next = waitingOf(type)[0] || null;
+              if (next) next.status = "Serving";
+              save();
+              notify();
+              return next;
+            },
+
+            // Ticket being served now for a type (or null)
+            getNowServing: function (type) {
+              return (
+                tickets.find(function (t) {
+                  return t.type === type && t.status === "Serving";
+                }) || null
+              );
+            },
+
+            getWaiting: waitingOf,
+            findTicket: findTicket,
+
+            // How many people are ahead of this ticket
+            getPeopleAhead: function (id) {
+              const ticket = findTicket(id);
+              if (!ticket || !ticket.isWaiting()) return 0;
+              return waitingOf(ticket.type).indexOf(ticket);
+            },
+
+            // A copy, so outside code cannot change the private list
+            getTickets: function () {
+              return tickets.slice();
+            },
+
+            cancelTicket: function (id) {
+              tickets = tickets.filter(function (t) {
+                return t.id !== id;
+              });
+              save();
+              notify();
+            },
+
+            // Start the day over (numbers go back to 001)
+            resetQueue: function () {
+              tickets = [];
+              lastNumbers = {};
+              save();
+              notify();
+            },
+
+            // Counts using reduce()
+            getStats: function () {
+              return tickets.reduce(
+                function (stats, t) {
+                  if (t.status === "Waiting") stats.waiting++;
+                  if (t.status === "Serving") stats.serving++;
+                  if (t.status === "Done") stats.done++;
+                  return stats;
+                },
+                { waiting: 0, serving: 0, done: 0 },
+              );
+            },
+
+            // Register a function to run whenever the queue changes
+            subscribe: function (listener) {
+              listeners.push(listener);
+            },
+          };
+        }
+
+        return {
+          // Always returns the same object
+          getInstance: function () {
+            if (instance === null) {
+              instance = createInstance();
+            }
+            return instance;
+          },
+        };
+      })();
+
+      // ==========================================================================
+      // PART 4: APP
+      // Topic: FUNCTIONS (regular functions, default parameters, arrow functions, closures, callbacks/events)
+      // Builds the page from Part 1 and runs the online queue through TicketFactory and the QueueManager singleton.
+      // ==========================================================================
+
+      // The one shared queue. Every getInstance() call returns this same object.
+      const queue = QueueManager.getInstance();
+
+      // 1. HELPER FUNCTIONS
+
+      // Icon: returns the HTML for an icon from the SVG sprite
+      function icon(name) {
+        return '<svg class="ico" aria-hidden="true"><use href="#icon-' + name + '"></use></svg>';
+      }
+
+      // Safe text: stops typed text from running as HTML code
+      function escapeHTML(text) {
+        const box = document.createElement("div");
+        box.textContent = text;
+        return box.innerHTML;
+      }
+
+      // Input value: gets the trimmed value of a field by its id
+      function getValue(id) {
+        return document.getElementById(id).value.trim();
+      }
+
+      // A date as YYYY-MM-DD, moved a number of days from today (default parameter)
+      function getDateFromToday(days = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+      }
+
+      // Today's date: returns today as YYYY-MM-DD
+      function getToday() {
+        return getDateFromToday();
+      }
+
+      // Readable date: "2026-12-02" -> "Wed, Dec 2" (arrow function)
+      const formatDate = (isoDate) =>
+        new Date(isoDate + "T00:00:00").toLocaleDateString("en-PH", { weekday: "short", month: "short", day: "numeric" });
+
+      // Minutes to text: 75 -> "1 hr 15 min" (arrow function)
+      const formatMinutes = (minutes) =>
+        minutes < 60 ? minutes + " min" : Math.floor(minutes / 60) + " hr " + (minutes % 60) + " min";
+
+      // Greeting: Good morning, afternoon, or evening
+      function getGreeting() {
+        const hour = new Date().getHours(); // Hour of the day (0 to 23)
+        if (hour < 12) {
+          return "Good morning";
+        } else if (hour < 18) {
+          return "Good afternoon";
+        } else {
+          return "Good evening";
+        }
+      }
+
+      // CLOSURE: a counter that remembers its own count (default parameter too)
+      function createCounter(start = 0) {
+        let count = start; // Private to this counter
+        return function () {
+          count++;
+          return count;
+        };
+      }
+      // Demo requests get numbers 1, 2, ... and real bookings continue after them
+      appointments = demoRequests.map(function (request, i) {
+        return Object.assign({}, request, { id: i + 1, date: getDateFromToday(request.dayOffset) });
+      });
+      const nextRequestNumber = createCounter(appointments.length); // Numbers the booking requests
+
+      // 2. HOSPITAL INFO
+
+      // Live clock: shows the current date and time in the hotline bar
+      function showClock() {
+        const now = new Date(); // Current date and time
+        const date = now.toLocaleDateString("en-PH", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+        const time = now.toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit", second: "2-digit" });
+        document.getElementById("clock").textContent = date + ", " + time;
+      }
+
+      // Hospital info: fills the hotline, hero, and footer
+      function showHospitalInfo() {
+        // Hero greeting and tagline
+        document.getElementById("greeting").textContent = getGreeting() + "! Welcome to " + hospitalInfo.name;
+        document.getElementById("heroText").textContent = hospitalInfo.tagline;
+
+        // Hotline number (uses the object's own method)
+        const hotline = document.getElementById("hotlineLink");
+        hotline.textContent = hospitalInfo.phone;
+        hotline.href = "tel:" + hospitalInfo.getDialNumber();
+
+        // Hero pills (hours, phone, clinic status)
+        const clinicText = hospitalInfo.isClinicOpen()
+          ? "Outpatient clinics open now"
+          : "Outpatient clinics closed (8 AM to 5 PM)";
+        document.getElementById("heroInfo").innerHTML =
+          '<span class="pill">' + icon("clock") + hospitalInfo.hours + "</span>" +
+          '<span class="pill">' + icon("phone") + hospitalInfo.phone + "</span>" +
+          '<span class="pill">' + icon("activity") + clinicText + "</span>";
+
+        // Footer (name, address, contact)
+        document.getElementById("footerName").textContent = "© " + new Date().getFullYear() + " " + hospitalInfo.name;
+        document.getElementById("footerAddress").innerHTML = icon("pin") + hospitalInfo.address;
+        document.getElementById("footerContact").innerHTML =
+          icon("phone") + hospitalInfo.phone + " &nbsp; " + icon("mail") + hospitalInfo.email;
+      }
+
+      // 3. DEPARTMENTS AND DOCTORS
+
+      // Department cards: one card for each department, with its doctor count
+      function showDepartments() {
+        document.getElementById("departmentGrid").innerHTML = departments
+          .map(function (dept) {
+            const count = doctors.filter((doc) => doc.department === dept.name).length;
+            return `<button class="card dept-card" onclick="viewDepartmentDoctors('${dept.name}')">
+              <div class="icon">${icon(dept.icon)}</div>
+              <h3>${dept.name}</h3>
+              <p>${dept.description}</p>
+              <p class="tag">${count} doctor${count === 1 ? "" : "s"} &rarr; View</p>
+            </button>`;
+          })
+          .join("");
+      }
+
+      // Department card click: filters the doctors and scrolls to them
+      function viewDepartmentDoctors(name) {
+        setDepartment(name);
+        document.getElementById("doctors").scrollIntoView();
+      }
+
+      // Filter buttons: "All" plus one button for each department
+      function showFilterButtons() {
+        const box = document.getElementById("filterButtons");
+        box.innerHTML = ""; // Clear old buttons
+        const names = ["All"].concat(departments.map((d) => d.name));
+        names.forEach(function (name) {
+          const btn = document.createElement("button");
+          btn.className = "btn filter-btn" + (name === selectedDepartment ? " active" : "");
+          btn.textContent = name;
+          btn.onclick = function () {
+            setDepartment(name);
+          };
+          box.appendChild(btn);
+        });
+      }
+
+      // Filter click: saves the chosen department and redraws
+      function setDepartment(name) {
+        selectedDepartment = name;
+        showFilterButtons();
+        showDoctors();
+      }
+
+      // Sorting rules, kept in an object of functions
+      const doctorSorters = {
+        name: (a, b) => a.name.localeCompare(b.name),
+        experience: (a, b) => b.experience - a.experience,
+      };
+
+      // Doctor cards: shows doctors that match the filter and search
+      function showDoctors() {
+        const search = getValue("doctorSearch").toLowerCase();
+        const grid = document.getElementById("doctorGrid");
+
+        // Filter, then sort a copy (slice) so the original list keeps its order
+        const visible = doctors
+          .filter(function (doc) {
+            const matchDept = selectedDepartment === "All" || doc.department === selectedDepartment;
+            const matchName = doc.name.toLowerCase().includes(search);
+            return matchDept && matchName;
+          })
+          .slice()
+          .sort(doctorSorters[selectedSort]);
+
+        if (visible.length === 0) {
+          grid.innerHTML = "<p>No doctors found. Try another name or department.</p>";
+          return;
+        }
+
+        grid.innerHTML = visible
+          .map(function (doc) {
+            const index = doctors.indexOf(doc); // Position in the full list
+            return `<article class="card">
+              <div class="icon">${icon("user")}</div>
+              <h3>${doc.name}</h3>
+              <p class="tag">${doc.department}</p>
+              <p>Schedule: ${doc.schedule}</p>
+              <p>Experience: ${doc.experience} years</p>
+              <button class="btn small" onclick="bookDoctor(${index})">Book</button>
+            </article>`;
+          })
+          .join("");
+      }
+
+      // Book button: pre-fills the form with the chosen doctor and scrolls to it
+      function bookDoctor(index) {
+        const doc = doctors[index];
+        document.getElementById("deptSelect").value = doc.department;
+        fillDoctorOptions();
+        document.getElementById("doctorSelect").value = doc.name;
+        document.getElementById("appointment").scrollIntoView();
+        document.getElementById("patientName").focus({ preventScroll: true });
+      }
+
+      // 4. BOOKING FORM
+
+      // Department dropdown
+      function fillDepartmentOptions() {
+        document.getElementById("deptSelect").innerHTML =
+          '<option value="">Choose a department</option>' +
+          departments.map((d) => `<option value="${d.name}">${d.name}</option>`).join("");
+      }
+
+      // Doctor dropdown: only the doctors in the chosen department
+      function fillDoctorOptions() {
+        const dept = document.getElementById("deptSelect").value;
+        const select = document.getElementById("doctorSelect");
+
+        if (dept === "") {
+          select.innerHTML = '<option value="">Choose a department first</option>';
+          select.disabled = true;
+          return;
+        }
+
+        const matches = doctors.filter((doc) => doc.department === dept);
+        select.innerHTML =
+          '<option value="">Any available doctor</option>' +
+          matches.map((doc) => `<option value="${doc.name}">${doc.name}</option>`).join("");
+        select.disabled = false;
+      }
+
+      // Time dropdown
+      function fillTimeOptions() {
+        document.getElementById("visitTime").innerHTML =
+          '<option value="">Choose a time</option>' + timeSlots.map((t) => `<option value="${t}">${t}</option>`).join("");
+      }
+
+      // Character counter: shows "0 / 200" under the reason box
+      function updateCounter() {
+        document.getElementById("reasonCount").textContent = document.getElementById("reason").value.length + " / 200";
+      }
+
+      // Form validation: returns an error message, or "" if everything is valid
+      function validateBooking(b) {
+        if (b.name.length < 3) return "Please enter your full name.";
+        if (!/^\S+@\S+\.\S+$/.test(b.email)) return "Please enter a valid email address.";
+        if (!/^09\d{9}$/.test(b.phone.replace(/[\s-]/g, ""))) return "Mobile number should look like 0912 345 6789.";
+        if (b.dept === "") return "Please choose a department.";
+        if (b.date === "" || b.date < getToday()) return "Please pick today or a future date.";
+        if (b.time === "") return "Please choose a time.";
+        return "";
+      }
+
+      // Form submit: validates the booking and saves it
+      function handleBooking(event) {
+        event.preventDefault();
+        const message = document.getElementById("message");
+
+        const booking = {
+          name: getValue("patientName"),
+          email: getValue("patientEmail"),
+          phone: getValue("patientPhone"),
+          type: document.querySelector('input[name="patientType"]:checked').value,
+          dept: getValue("deptSelect"),
+          doctor: getValue("doctorSelect") || "Any available doctor",
+          date: getValue("visitDate"),
+          time: getValue("visitTime"),
+          reason: getValue("reason"),
+        };
+
+        const error = validateBooking(booking);
+        if (error !== "") {
+          message.className = "msg error";
+          message.textContent = error;
+          return;
+        }
+
+        booking.id = nextRequestNumber(); // Closure counter gives 1, 2, 3, ...
+        appointments.push(booking);
+        showAppointments();
+
+        message.className = "msg";
+        message.textContent =
+          "Thank you, " + booking.name + ". Request #" + booking.id + " was received. We will contact you at " +
+          booking.email + " to confirm.";
+        document.getElementById("bookingForm").reset();
+        fillDoctorOptions();
+        updateCounter();
+      }
+
+      // Requests list: shows all submitted bookings
+      function showAppointments() {
+        const list = document.getElementById("appointmentList");
+
+        if (appointments.length === 0) {
+          list.innerHTML = "<li>No requests yet. Your bookings will show here.</li>";
+          return;
+        }
+
+        list.innerHTML = appointments
+          .map(function (a) {
+            return `<li class="appt">
+              <div><strong>#${a.id} ${escapeHTML(a.name)}</strong><br>
+              ${a.doctor} (${a.dept})<br>${formatDate(a.date)} at ${a.time}</div>
+              <button class="link-btn" onclick="cancelAppointment(${a.id})" aria-label="Cancel request ${a.id}">Cancel</button>
+            </li>`;
+          })
+          .join("");
+      }
+
+      // Cancel button: removes the booking with this id
+      function cancelAppointment(id) {
+        appointments = appointments.filter((a) => a.id !== id);
+        showAppointments();
+      }
+
+      // 5. ONLINE QUEUE (TicketFactory + QueueManager singleton)
+
+      // Ticket type dropdown, built from the factory's types
+      function fillTicketTypeOptions() {
+        document.getElementById("ticketType").innerHTML = TicketFactory.getTypes()
+          .map((type) => `<option value="${type}">${ticketTypes[type].label}</option>`)
+          .join("");
+      }
+
+      // Hint under the dropdown: who the line is for and how long it is
+      function showTicketHint() {
+        const type = getValue("ticketType");
+        const config = ticketTypes[type];
+        const waiting = queue.getWaiting(type).length;
+        document.getElementById("ticketHint").textContent =
+          config.forWho + ". " + config.counter + ", about " + config.minutesEach + " min per patient. " +
+          waiting + " waiting now.";
+      }
+
+      // Get ticket button
+      function handleGetTicket(event) {
+        event.preventDefault();
+        const name = getValue("queueName");
+        const error = document.getElementById("queueError");
+
+        if (name.length < 3) {
+          error.textContent = "Please enter your full name.";
+          return;
+        }
+        error.textContent = "";
+
+        // The Singleton gives the next number; the Factory builds the ticket
+        const ticket = queue.issueTicket(getValue("ticketType"), { name: name, concern: getValue("queueConcern") });
+
+        myTicketId = ticket.id;
+        localStorage.setItem("lmh_my_ticket", myTicketId);
+        document.getElementById("queueForm").reset();
+        showTicketHint();
+        showMyTicket(); // issueTicket already redrew everything, but the reset changed the type
+      }
+
+      // The visitor's own ticket, with live position
+      function showMyTicket() {
+        const box = document.getElementById("myTicket");
+        const ticket = queue.findTicket(myTicketId);
+
+        if (!ticket) {
+          box.className = "my-ticket empty";
+          box.innerHTML = icon("clock") + "<p>Your ticket will appear here.</p>";
+          return;
+        }
+
+        let statusText;
+        if (ticket.status === "Waiting") {
+          const ahead = queue.getPeopleAhead(ticket.id);
+          statusText = ahead === 0
+            ? "You are next! Stay near " + ticket.counter + "."
+            : ahead + " ahead of you &middot; about " + formatMinutes(ticket.estimateWait(ahead));
+        } else if (ticket.status === "Serving") {
+          statusText = "<strong>It's your turn!</strong> Please go to " + ticket.counter + ".";
+        } else {
+          statusText = "Done. Thank you for visiting!";
+        }
+
+        box.className = "my-ticket " + ticket.type + " " + ticket.status.toLowerCase();
+        box.innerHTML = `
+          <span class="ticket-label">${icon(ticket.icon)} ${ticket.label}${ticket.isPriority ? " &middot; PRIORITY" : ""}</span>
+          <span class="ticket-code">${ticket.code}</span>
+          <span>${escapeHTML(ticket.patientName)} &middot; issued ${ticket.getIssuedTime()}</span>
+          <span class="ticket-status">${statusText}</span>
+          <span class="ticket-reminder">${ticket.reminder}</span>`;
+      }
+
+      // Now Serving board: one tile per ticket type
+      function showBoard() {
+        document.getElementById("queueBoard").innerHTML = TicketFactory.getTypes()
+          .map(function (type) {
+            const config = ticketTypes[type];
+            const serving = queue.getNowServing(type);
+            const waiting = queue.getWaiting(type).length;
+            return `<div class="board-tile ${type}">
+              <span class="board-label">${icon(config.icon)} ${config.label}</span>
+              <span class="board-code">${serving ? serving.code : "---"}</span>
+              <span>${config.counter} &middot; ${waiting} waiting</span>
+              <button class="btn small" data-type="${type}">Call next</button>
+            </div>`;
+          })
+          .join("");
+      }
+
+      // Order used in the table: being served first, then waiting, then done
+      const statusOrder = { Serving: 0, Waiting: 1, Done: 2 };
+
+      // Count cards that double as filter buttons
+      function showQueueFilters() {
+        const stats = queue.getStats();
+        const cards = [
+          { filter: "all", label: "All tickets", count: stats.waiting + stats.serving + stats.done },
+          { filter: "Waiting", label: "Waiting", count: stats.waiting },
+          { filter: "Serving", label: "Being served", count: stats.serving },
+          { filter: "Done", label: "Done today", count: stats.done },
+        ];
+        document.getElementById("queueFilters").innerHTML = cards
+          .map(function (card) {
+            const active = card.filter === queueFilter ? " active" : "";
+            return `<button class="filter-card ${card.filter.toLowerCase()}${active}" data-filter="${card.filter}"
+              aria-pressed="${card.filter === queueFilter}">
+              <strong>${card.count}</strong><span>${card.label}</span>
+            </button>`;
+          })
+          .join("");
+      }
+
+      // Queue table: filtered, sorted, then cut into pages of rowsPerPage
+      function showQueueTable() {
+        const body = document.getElementById("queueTableBody");
+
+        const rows = queue
+          .getTickets()
+          .filter((t) => queueFilter === "all" || t.status === queueFilter)
+          .sort((a, b) => statusOrder[a.status] - statusOrder[b.status] || a.issuedAt.localeCompare(b.issuedAt));
+
+        // Keep the page number valid (e.g. after a ticket is cancelled)
+        const totalPages = Math.max(1, Math.ceil(rows.length / rowsPerPage));
+        queuePage = Math.min(queuePage, totalPages);
+
+        const start = (queuePage - 1) * rowsPerPage;
+        const pageRows = rows.slice(start, start + rowsPerPage);
+
+        if (pageRows.length === 0) {
+          body.innerHTML = '<tr><td colspan="7" class="empty">No tickets here.</td></tr>';
+        } else {
+          body.innerHTML = pageRows
+            .map(function (t) {
+              const mine = t.id === myTicketId ? ' <span class="you">You</span>' : "";
+              const action = t.status === "Done"
+                ? ""
+                : `<button class="link-btn" data-cancel="${t.id}" aria-label="Cancel ticket ${t.code}">Cancel</button>`;
+              return `<tr class="${t.status.toLowerCase()}">
+                <td class="row-code">${t.code}</td>
+                <td>${escapeHTML(t.getShortName())}${mine}</td>
+                <td>${t.label}</td>
+                <td>${escapeHTML(t.concern) || "&ndash;"}</td>
+                <td>${t.getIssuedTime()}</td>
+                <td><span class="status-pill ${t.status.toLowerCase()}">${t.status}</span></td>
+                <td class="row-action">${action}</td>
+              </tr>`;
+            })
+            .join("");
+        }
+
+        showPagination(rows.length, totalPages, start, pageRows.length);
+      }
+
+      // Pagination: "Showing 1-5 of 15" plus Prev, page numbers and Next
+      function showPagination(totalRows, totalPages, start, shown) {
+        const info = totalRows === 0 ? "No tickets" : "Showing " + (start + 1) + "–" + (start + shown) + " of " + totalRows;
+
+        let buttons = `<button class="page-btn" data-page="${queuePage - 1}" ${queuePage === 1 ? "disabled" : ""}
+          aria-label="Previous page">&lsaquo; Prev</button>`;
+        for (let page = 1; page <= totalPages; page++) {
+          buttons += `<button class="page-btn${page === queuePage ? " active" : ""}" data-page="${page}"
+            aria-label="Page ${page}">${page}</button>`;
+        }
+        buttons += `<button class="page-btn" data-page="${queuePage + 1}" ${queuePage === totalPages ? "disabled" : ""}
+          aria-label="Next page">Next &rsaquo;</button>`;
+
+        document.getElementById("queuePagination").innerHTML =
+          `<span class="page-info">${info}</span><div class="page-buttons">${buttons}</div>`;
+      }
+
+      // Filter card click: change filter and go back to page 1
+      function handleFilterClick(event) {
+        const card = event.target.closest("button[data-filter]");
+        if (!card) return;
+        queueFilter = card.dataset.filter;
+        queuePage = 1;
+        showQueueFilters();
+        showQueueTable();
+      }
+
+      // Page button click
+      function handlePageClick(event) {
+        const button = event.target.closest("button[data-page]");
+        if (!button || button.disabled) return;
+        queuePage = Number(button.dataset.page);
+        showQueueTable();
+      }
+
+      // Navbar badge: number of people waiting
+      function updateQueueBadge() {
+        const badge = document.getElementById("navBadge");
+        const waiting = queue.getStats().waiting;
+        badge.textContent = waiting;
+        badge.hidden = waiting === 0;
+      }
+
+      // Redraw every part of the queue (runs on every change)
+      function renderQueue() {
+        showMyTicket();
+        showBoard();
+        showQueueFilters();
+        showQueueTable();
+        showTicketHint();
+        updateQueueBadge();
+      }
+
+      // "Call next" buttons on the board (event delegation)
+      function handleBoardClick(event) {
+        const button = event.target.closest("button[data-type]");
+        if (!button) return;
+        const next = queue.callNext(button.dataset.type);
+        if (!next) alert("No one is waiting in the " + ticketTypes[button.dataset.type].label + " line.");
+      }
+
+      // Cancel buttons in the queue table
+      function handleCancelClick(event) {
+        const button = event.target.closest("button[data-cancel]");
+        if (!button) return;
+        const ticket = queue.findTicket(button.dataset.cancel);
+        if (ticket && confirm("Cancel ticket " + ticket.code + "?")) {
+          queue.cancelTicket(ticket.id);
+        }
+      }
+
+      // Reset button: starts the day over
+      function handleResetQueue() {
+        if (confirm("Reset the whole queue? All tickets will be removed.")) {
+          queue.resetQueue();
+        }
+      }
+
+      // 6. FAQ AND MENU
+
+      // FAQ list: a question button and a hidden answer for each item
+      function showFaqs() {
+        document.getElementById("faqList").innerHTML = faqs
+          .map(function (item, i) {
+            return `<button class="faq-q" id="q${i}" aria-expanded="false" onclick="toggleFaq(${i})">${item.question} ${icon("chevron")}</button>
+            <div class="faq-a" id="a${i}" hidden>${item.answer}</div>`;
+          })
+          .join("");
+      }
+
+      // FAQ click: opens or closes an answer
+      function toggleFaq(i) {
+        const answer = document.getElementById("a" + i);
+        const question = document.getElementById("q" + i);
+        answer.hidden = !answer.hidden;
+        question.setAttribute("aria-expanded", !answer.hidden);
+      }
+
+      // Burger button: opens or closes the mobile menu
+      function toggleMenu() {
+        document.getElementById("menuList").classList.toggle("open");
+      }
+
+      // 7. START THE PAGE
+
+      showHospitalInfo();
+      showClock();
+      setInterval(showClock, 1000); // Update the clock every second
+      showDepartments();
+      showFilterButtons();
+      showDoctors();
+      fillDepartmentOptions();
+      fillDoctorOptions();
+      fillTimeOptions();
+      showAppointments();
+      fillTicketTypeOptions();
+      renderQueue();
+      showFaqs();
+      document.getElementById("visitDate").min = getToday(); // Block past dates
+
+      // Redraw the queue whenever the Singleton changes
+      queue.subscribe(renderQueue);
+
+      // Proof of the Singleton: a second getInstance() gives the exact same object
+      console.log("Singleton check:", QueueManager.getInstance() === queue ? "same instance" : "different instances");
+
+      // EVENTS
+
+      document.getElementById("bookingForm").addEventListener("submit", handleBooking);
+      document.getElementById("doctorSearch").addEventListener("input", showDoctors);
+      document.getElementById("doctorSort").addEventListener("change", function (e) {
+        selectedSort = e.target.value;
+        showDoctors();
+      });
+      document.getElementById("deptSelect").addEventListener("change", fillDoctorOptions);
+      document.getElementById("reason").addEventListener("input", updateCounter);
+      document.getElementById("queueForm").addEventListener("submit", handleGetTicket);
+      document.getElementById("ticketType").addEventListener("change", showTicketHint);
+      document.getElementById("queueBoard").addEventListener("click", handleBoardClick);
+      document.getElementById("queueTableBody").addEventListener("click", handleCancelClick);
+      document.getElementById("queueFilters").addEventListener("click", handleFilterClick);
+      document.getElementById("queuePagination").addEventListener("click", handlePageClick);
+      document.getElementById("resetQueueBtn").addEventListener("click", handleResetQueue);document.getElementById("menuBtn").addEventListener("click", toggleMenu);
+      document.querySelectorAll("#menuList a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          document.getElementById("menuList").classList.remove("open");
+        });
+      });
+    </script>
+  </body>
+</html>
