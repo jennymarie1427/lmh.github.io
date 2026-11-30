@@ -2,8 +2,6 @@
 
 Final project for AP 6. Visitors can browse departments and doctors, request an appointment, and get an online queue number they can track on a live "Now Serving" board. Everything is in one `index.html` file built with HTML, CSS and vanilla JavaScript, with no frameworks or server.
 
-**Live site:** https://jennymarie1427.github.io/lmh.github.io/
-
 ## Features
 
 - See a greeting based on the time of day, a live clock, and whether the outpatient clinics are open.
